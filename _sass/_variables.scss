@@ -1,11 +1,29 @@
 // ==========================================
-// COLORS
+// THEME TOKENS (Values defined in _base.scss)
 // ==========================================
-$bg-main: #121419;
-$bg-panel: #1a1c23;
-$accent-pink: #ff2a75;
-$text-light: #c9d1d9;
-$text-muted: #565f89;
+$bg-main: var(--bg-main);
+$bg-panel: var(--bg-panel);
+$bg-code: var(--bg-code);
+$bg-subtle: var(--bg-subtle);
+
+$border-subtle: var(--border-subtle);
+$border-hover: var(--border-hover);
+
+$accent-pink: var(--accent-pink);
+$accent-hover: var(--accent-hover);
+$accent-soft: var(--accent-soft);
+$accent-border: var(--accent-border);
+$accent-glow: var(--accent-glow);
+$accent-code-border: var(--accent-code-border);
+
+$text-heading: var(--text-heading);
+$text-light: var(--text-light);
+$text-muted: var(--text-muted);
+$text-code: var(--text-code);
+$text-disabled: var(--text-disabled);
+
+$status-green: var(--status-green);
+$status-red: var(--status-red);
 $badge-green: #9ece6a;
 $badge-yellow: #e0af68;
 

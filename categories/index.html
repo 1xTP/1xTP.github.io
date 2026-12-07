@@ -1,41 +1,47 @@
 ---
 layout: default
 title: Categories
---- 
+---
 <div class="terminal-header">
-  <h1 class="directory-title"><i class="fas fa-folder-tree"></i> Directory Listing</h1>
+  <h1 class="directory-title"><i class="fas fa-folder-tree" aria-hidden="true"></i> Directory Listing</h1>
   <p class="directory-subtitle">Select a subsystem to view archived reports.</p>
 </div>
 
 <div class="directory-grid">
-  
+
   <!-- CTF Writeups Card -->
+  {% assign ctf_count = site.writeups | where: "category", "CTFs" | size %}
   <a href="{{ '/categories/writeups.html' | relative_url }}" class="directory-card">
-    <div class="card-icon"><i class="fas fa-flag"></i></div>
+    <div class="card-icon"><i class="fas fa-flag" aria-hidden="true"></i></div>
     <h2 class="card-title">CTF Writeups</h2>
-    <p class="card-desc">Walkthroughs for HackTheBox & TryHackMe machines.</p>
+    <p class="card-desc">Technical walkthroughs for HackTheBox machines.</p>
     <div class="card-footer">
-      <i class="fas fa-file-code"></i> <span>{{ site.writeups | where: "category", "CTFs" | size }} Files</span>
+      <i class="fas fa-file-code" aria-hidden="true"></i>
+      <span>{{ ctf_count }} {% if ctf_count == 1 %}File{% else %}Files{% endif %}</span>
     </div>
   </a>
 
   <!-- Custom Tools Card -->
+  {% assign tool_count = site.writeups | where: "category", "Custom-Tools" | size %}
   <a href="{{ '/categories/custom-scripts.html' | relative_url }}" class="directory-card">
-    <div class="card-icon"><i class="fas fa-terminal"></i></div>
+    <div class="card-icon"><i class="fas fa-terminal" aria-hidden="true"></i></div>
     <h2 class="card-title">Custom Tools</h2>
-    <p class="card-desc">Python scripts and bash automation.</p>
+    <p class="card-desc">Security automation and custom utility tooling.</p>
     <div class="card-footer">
-      <i class="fas fa-file-code"></i> <span>{{ site.writeups | where: "category", "Custom-Tools" | size }} Files</span>
+      <i class="fas fa-file-code" aria-hidden="true"></i>
+      <span>{{ tool_count }} {% if tool_count == 1 %}File{% else %}Files{% endif %}</span>
     </div>
   </a>
 
   <!-- Research Card -->
+  {% assign research_count = site.writeups | where: "category", "Research" | size %}
   <a href="{{ '/categories/research.html' | relative_url }}" class="directory-card">
-    <div class="card-icon"><i class="fas fa-book"></i></div>
+    <div class="card-icon"><i class="fas fa-book" aria-hidden="true"></i></div>
     <h2 class="card-title">Research</h2>
-    <p class="card-desc">Studies, data analysis, and documentation.</p>
+    <p class="card-desc">Malware infrastructure tracking, vulnerability analysis, and security research.</p>
     <div class="card-footer">
-      <i class="fas fa-file-code"></i> <span>{{ site.writeups | where: "category", "Research" | size }} Files</span>
+      <i class="fas fa-file-code" aria-hidden="true"></i>
+      <span>{{ research_count }} {% if research_count == 1 %}File{% else %}Files{% endif %}</span>
     </div>
   </a>
 

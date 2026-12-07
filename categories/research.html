@@ -3,36 +3,41 @@ layout: default
 title: Research
 ---
 
-<div class="terminal-header search-header">
-  <span class="terminal-prompt">$ find .</span>
-  <span class="terminal-path">-name "</span>
-  <input type="text" id="categorySearch" class="terminal-input" placeholder="<research>" autocomplete="off">
-  <span class="terminal-path">"</span>
+<h1 class="sr-only">Research</h1>
+
+<div class="terminal-header search-header" role="search">
+  <span class="terminal-prompt" aria-hidden="true">$ find .</span>
+  <span class="terminal-path" aria-hidden="true">-name "</span>
+  <input type="search" id="categorySearch" class="terminal-input" placeholder="<research>" aria-label="Filter research articles" autocomplete="off">
+  <span class="terminal-path" aria-hidden="true">"</span>
 </div>
+<div id="searchStatus" class="sr-only" aria-live="polite"></div>
 
 <div class="post-feed">
   {% assign research_writeups = site.writeups | where: "category", "Research" | sort: "date" | reverse %}
-  
-  {% for post in research_writeups %}
-  <article class="post-card searchable-card">
-    <div class="card-header">
-      <span class="pid">[ PID: {{ post.pid | default: "0000" }} ]</span>
-    </div>
-    
-    <h2 class="post-title">{{ post.title }}</h2>
-    <div class="post-meta">{{ post.date | date: "%b %d, %Y" }}</div>
-    
-    <p class="post-description">
-      {{ post.description | default: post.excerpt | strip_html | truncatewords: 35 }}
-    </p>
-    
-    <div class="post-tags">
-      {% for tag in post.tags %}
-      <span class="tag-hash">#{{ tag }}</span>
-      {% endfor %}
-    </div>
 
-    <a href="{{ post.url | relative_url }}" class="btn-execute">./view_writeup.sh</a>
-  </article>
+  {% for post in research_writeups %}
+    <article class="post-card searchable-card">
+      <div class="card-header">
+        <span class="pid">[ PID: {{ post.pid | default: "0000" }} ]</span>
+      </div>
+
+      <h2 class="post-title">{{ post.title }}</h2>
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+
+      <p class="post-description">
+        {{ post.description | default: post.excerpt | strip_html | truncatewords: 35 }}
+      </p>
+
+      <div class="post-tags">
+        {% for tag in post.tags %}
+          <span class="tag-hash">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+
+      <a href="{{ post.url | relative_url }}" class="btn-execute" aria-label="View research writeup: {{ post.title }}">./view_writeup.sh</a>
+    </article>
   {% endfor %}
+
+  <p id="searchEmpty" class="search-empty">No matching research articles found.</p>
 </div>

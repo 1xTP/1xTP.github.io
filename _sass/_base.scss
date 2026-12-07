@@ -1,5 +1,73 @@
 @use "variables" as *;
-@use "sass:color";
+
+// ==========================================
+// THEME PALETTES (Automatic Dark / Light)
+// ==========================================
+:root {
+  color-scheme: dark light;
+
+  // Original dark mode palette (with WCAG AA muted text)
+  --bg-main: #121419;
+  --bg-panel: #1a1c23;
+  --bg-code: #090a0c;
+  --bg-subtle: rgba(255, 255, 255, 0.06);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.2);
+
+  --accent-pink: #ff2a75;
+  --accent-hover: #ff5c96;
+  --accent-soft: rgba(255, 42, 117, 0.14);
+  --accent-border: rgba(255, 42, 117, 0.38);
+  --accent-glow: 0 0 15px rgba(255, 42, 117, 0.1);
+  --accent-code-border: #ff2a75;
+
+  --text-heading: #ffffff;
+  --text-light: #c9d1d9;
+  --text-muted: #8b95b8;
+  --text-code: #c9d1d9;
+  --text-disabled: rgba(255, 255, 255, 0.35);
+
+  --card-shadow: none;
+  --status-green: #4ade80;
+  --status-red: #f87171;
+
+  --htb-icon-filter: none;
+  --htb-icon-hover-filter: invert(34%) sepia(92%) saturate(3369%) hue-rotate(323deg) brightness(101%) contrast(106%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    // Cool slate canvas + crisp white panels + deep crimson-rose ink
+    --bg-main: #f1f3f6;
+    --bg-panel: #ffffff;
+    --bg-code: #161b22;
+    --bg-subtle: #eef1f5;
+
+    --border-subtle: #d8dee6;
+    --border-hover: #94a3b8;
+
+    --accent-pink: #be1250;
+    --accent-hover: #9f1239;
+    --accent-soft: rgba(190, 18, 80, 0.07);
+    --accent-border: rgba(190, 18, 80, 0.28);
+    --accent-glow: 0 2px 12px rgba(190, 18, 80, 0.1);
+    --accent-code-border: #ff2a75;
+
+    --text-heading: #0f172a;
+    --text-light: #1e293b;
+    --text-muted: #475569;
+    --text-code: #e6edf3;
+    --text-disabled: rgba(15, 23, 42, 0.38);
+
+    --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --status-green: #15803d;
+    --status-red: #b91c1c;
+
+    --htb-icon-filter: brightness(0) saturate(100%) opacity(0.8);
+    --htb-icon-hover-filter: invert(17%) sepia(83%) saturate(3561%) hue-rotate(324deg) brightness(86%) contrast(96%);
+  }
+}
 
 // ==========================================
 // GLOBAL RESET
@@ -25,11 +93,12 @@ h1, h2, h3, h4, h5, h6 {
   font-family: $font-mono;
   font-weight: 600;
   margin-bottom: 1rem;
+  color: $text-heading;
 }
 
 p {
   margin-bottom: 1rem;
-  color: $text-muted;
+  color: $text-light;
 }
 
 // ==========================================
@@ -41,6 +110,54 @@ a {
   transition: color 0.2s ease;
 
   &:hover {
-    color: color.adjust($accent-pink, $lightness: 10%);
+    color: $accent-hover;
+  }
+}
+
+// ==========================================
+// ACCESSIBILITY UTILITIES
+// ==========================================
+:focus-visible {
+  outline: 2px solid $accent-pink;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background-color: $bg-panel;
+  color: $text-heading;
+  border: 2px solid $accent-pink;
+  border-radius: 4px;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  font-weight: bold;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

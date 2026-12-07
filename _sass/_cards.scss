@@ -1,5 +1,4 @@
 @use "variables" as *;
-@use "sass:color";
 
 // ==========================================
 // STANDARD TERMINAL HEADERS (Home & Categories)
@@ -8,11 +7,11 @@
   font-family: $font-mono;
   font-size: 0.9rem;
   margin-bottom: 2rem;
-  
+
   .terminal-prompt {
     color: $accent-pink;
   }
-  
+
   .terminal-path {
     color: $text-light;
   }
@@ -30,20 +29,35 @@
 .terminal-input {
   background: transparent;
   border: none;
-  color: #fff;
+  border-bottom: 1px solid $border-hover;
+  color: $text-heading;
   font-family: $font-mono;
   font-size: 0.9rem;
-  outline: none;
-  width: 90px;
-  padding: 0;
-  
+  width: 110px;
+  padding: 2px 4px;
+
   &::placeholder {
-    color: #657b83;
+    color: $text-muted;
+  }
+
+  &:focus {
+    border-bottom-color: $accent-pink;
   }
 
   @media (min-width: $bp-tablet) {
-    width: 150px;
+    width: 180px;
   }
+}
+
+.search-empty {
+  display: none;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  color: $text-muted;
+  padding: 1.5rem;
+  background-color: $bg-panel;
+  border: 1px dashed $border-hover;
+  border-radius: 6px;
 }
 
 // ==========================================
@@ -57,20 +71,21 @@
 
 .post-card {
   background-color: $bg-panel;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-subtle;
   border-radius: 6px;
   padding: 1.5rem;
   position: relative;
+  box-shadow: var(--card-shadow);
   transition: border-color 0.2s ease;
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: $border-hover;
   }
 }
 
 .pinned-card {
   border: 1px solid $accent-pink;
-  box-shadow: 0 0 15px rgba(255, 42, 117, 0.1);
+  box-shadow: $accent-glow;
 }
 
 .card-header {
@@ -86,8 +101,8 @@
   }
 
   .pinned-badge {
-    background-color: rgba(255, 42, 117, 0.15);
-    border: 1px solid rgba(255, 42, 117, 0.4);
+    background-color: $accent-soft;
+    border: 1px solid $accent-border;
     color: $accent-pink;
     padding: 0.15rem 0.5rem;
     border-radius: 3px;
@@ -99,7 +114,7 @@
 }
 
 .post-title {
-  color: #fff;
+  color: $text-heading;
   font-size: 1.25rem;
   font-family: $font-mono;
   font-weight: bold;
@@ -128,8 +143,8 @@
   margin-bottom: 1.25rem;
 
   .tag-hash {
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: $bg-subtle;
+    border: 1px solid $border-subtle;
     color: $text-muted;
     font-family: $font-mono;
     font-size: 0.75rem;
@@ -150,7 +165,7 @@
   cursor: pointer;
 
   &:hover {
-    color: color.adjust($accent-pink, $lightness: 10%);
+    color: $accent-hover;
     text-decoration: underline;
   }
 }
@@ -177,7 +192,7 @@
   }
 
   .page-disabled {
-    color: rgba(255, 255, 255, 0.2);
+    color: $text-disabled;
     cursor: not-allowed;
   }
 
@@ -191,13 +206,13 @@
 // CATEGORIES INDEX PAGE (categories/index.html)
 // ==========================================
 .directory-title {
-  color: #fff;
+  color: $text-heading;
   font-size: 1.5rem;
   font-family: $font-mono;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
-  
+
   i {
     color: $accent-pink;
     margin-right: 10px;
@@ -227,19 +242,20 @@
 
 .directory-card {
   background-color: $bg-panel;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-subtle;
   border-radius: 6px;
   padding: 2rem 1.5rem;
   text-decoration: none;
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: all 0.2s ease;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     border-color: $accent-pink;
     transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(255, 42, 117, 0.1);
+    box-shadow: $accent-glow;
 
     .card-icon {
       color: $accent-pink;
@@ -254,7 +270,7 @@
   }
 
   .card-title {
-    color: #fff;
+    color: $text-heading;
     font-size: 1.1rem;
     font-family: $font-mono;
     font-weight: bold;
@@ -285,7 +301,7 @@
 }
 
 // ==========================================
-// CTF FEED PAGE (categories/ctf.html)
+// CTF FEED PAGE (categories/writeups.html)
 // ==========================================
 .ctf-feed {
   display: flex;
@@ -296,14 +312,15 @@
 .ctf-card {
   display: flex;
   background-color: $bg-panel;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-subtle;
   border-radius: 6px;
   text-decoration: none;
   overflow: hidden;
+  box-shadow: var(--card-shadow);
   transition: border-color 0.2s ease;
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: $border-hover;
   }
 }
 
@@ -319,7 +336,7 @@
     font-family: $font-mono;
     font-size: 0.75rem;
     font-weight: bold;
-    color: #1a1c23;
+    color: #111827;
     letter-spacing: 2px;
     white-space: nowrap;
   }
@@ -327,8 +344,20 @@
 
 .difficulty-easy { background-color: #2ecc71; }
 .difficulty-medium { background-color: #f1c40f; }
-.difficulty-hard { background-color: #e74c3c; }
-.difficulty-insane { background-color: #9b59b6; }
+.difficulty-hard {
+  background-color: #dc2626;
+
+  .difficulty-text {
+    color: #ffffff;
+  }
+}
+.difficulty-insane {
+  background-color: #7c3aed;
+
+  .difficulty-text {
+    color: #ffffff;
+  }
+}
 
 .ctf-content {
   padding: 1.5rem;
@@ -345,7 +374,7 @@
 }
 
 .ctf-title {
-  color: #fff;
+  color: $text-heading;
   font-size: 1.25rem;
   font-family: $font-mono;
   font-weight: bold;
@@ -379,13 +408,13 @@
   gap: 0.5rem;
 
   .tag-hash {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: $bg-subtle;
     color: $text-muted;
     font-family: $font-mono;
     font-size: 0.75rem;
     padding: 0.25rem 0.6rem;
     border-radius: 4px;
-    
+
     i {
       margin-right: 4px;
       font-size: 0.7rem;
@@ -397,11 +426,11 @@
   font-family: $font-mono;
   font-size: 0.85rem;
   font-weight: bold;
-  
+
   i {
     margin-right: 4px;
   }
 }
 
-.status-rooted { color: #2ecc71; }
-.status-failed { color: #e74c3c; }
+.status-rooted { color: $status-green; }
+.status-failed { color: $status-red; }

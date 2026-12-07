@@ -3,37 +3,41 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }} | {{ site.title }}</title>
+    {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <link rel="icon" href="{{ '/assets/img/favicon-32.ico' | relative_url }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <div class="site-wrapper">
-      
-      <div class="mobile-header">
+
+      <header class="mobile-header">
         <div class="mobile-brand-group">
-          <button class="menu-toggle" aria-label="Toggle menu">
-            <i class="fas fa-bars"></i>
+          <button class="menu-toggle" type="button" aria-label="Toggle profile sidebar" aria-expanded="false" aria-controls="site-sidebar">
+            <i class="fas fa-bars" aria-hidden="true"></i>
           </button>
           <a href="{{ '/' | relative_url }}" class="mobile-title">1xTP</a>
         </div>
-        <ul class="mobile-nav-links">
-          <li><a href="{{ '/about.html' | relative_url }}">About</a></li>
-          <li><a href="{{ '/categories/' | relative_url }}">Categories</a></li>
-        </ul>
-      </div>
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-nav-links">
+            <li><a href="{{ '/about.html' | relative_url }}"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>About</a></li>
+            <li><a href="{{ '/categories/' | relative_url }}"{% if page.url contains '/categories' %} aria-current="page"{% endif %}>Categories</a></li>
+          </ul>
+        </nav>
+      </header>
 
-      <aside class="sidebar">
+      <aside id="site-sidebar" class="sidebar" aria-label="Profile sidebar">
         {% include sidebar.html %}
       </aside>
 
-      <main class="main-content">
-        <nav class="top-nav">
+      <main id="main-content" class="main-content" tabindex="-1">
+        <nav class="top-nav" aria-label="Primary navigation">
           <a href="{{ '/' | relative_url }}" class="brand-title">1xTP</a>
           <ul class="nav-links">
-            <li><a href="{{ '/about.html' | relative_url }}">About</a></li>
-            <li><a href="{{ '/categories/' | relative_url }}">Categories</a></li>
+            <li><a href="{{ '/about.html' | relative_url }}"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>About</a></li>
+            <li><a href="{{ '/categories/' | relative_url }}"{% if page.url contains '/categories' %} aria-current="page"{% endif %}>Categories</a></li>
           </ul>
         </nav>
 

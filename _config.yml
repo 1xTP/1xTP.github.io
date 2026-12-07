@@ -1,8 +1,9 @@
 # ---------- Site ----------
-title: "1xTP | Offensive Security Portfolio"
+title: "1xTP"
+tagline: "Offensive Security & Threat Research"
 description: >-
-  Technical portfolio and research blog detailing offensive security operations,
-  web application exploitation, and Linux system analysis.
+  Technical security portfolio covering HackTheBox writeups, malware
+  infrastructure profiling, Python PoCs, and Linux security.
 email: 1xtrashpanda@gmail.com
 url: "https://1xtp.github.io"
 baseurl: ""
@@ -16,9 +17,13 @@ highlighter: rouge
 future: false
 strict_front_matter: true
 
+sass:
+  style: compressed
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
   - jekyll-paginate-v2
 
 collections:
