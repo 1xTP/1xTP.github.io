@@ -29,4 +29,4 @@ Information Technology & Cybersecurity student and IT Intern at Spokane Falls Co
 - **Portfolio:** [1xtp.github.io](https://1xtp.github.io)
 - **HackTheBox:** [1xTrashPanda](https://profile.hackthebox.com/profile/019c539e-1c76-7130-bfe4-55241fc6627e)
 - **Email:** [1xtrashpanda@gmail.com](mailto:1xtrashpanda@gmail.com)
-<!-- - **LinkedIn:** [Add URL once created](https://www.linkedin.com/in/YOUR-HANDLE) -->
+- **LinkedIn:** [1xtp](https://www.linkedin.com/in/1xtp)
