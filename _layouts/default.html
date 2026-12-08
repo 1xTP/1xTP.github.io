@@ -6,7 +6,8 @@
     <meta name="google-site-verification" content="jRyfMYWctM2Rwuk18tOktQET_2eWeu6w3HqOSK0tKeY" />
     {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <link rel="icon" href="{{ '/assets/img/favicon-32.ico' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+    <link rel="alternate icon" href="{{ '/assets/img/favicon-32.ico' | relative_url }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   </head>
   <body>
@@ -29,7 +30,7 @@
         </nav>
       </header>
 
-      <aside id="site-sidebar" class="sidebar" aria-label="Profile sidebar">
+      <aside id="site-sidebar" class="sidebar" aria-label="Profile sidebar" data-nosnippet>
         {% include sidebar.html %}
       </aside>
 
