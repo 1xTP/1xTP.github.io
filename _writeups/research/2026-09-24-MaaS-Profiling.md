@@ -24,7 +24,7 @@ The investigation started with a fresh sample uploaded to MalwareBazaar by threa
 To safely see its network behavior without risking local execution, I ran the binary through the ANY.RUN sandbox. Almost immediately, the HTTP requests made it very clear what was happening.
 
 <div class="image-container">
-    <img src="{{ '/assets/img/0401/AnyRun-HTTPReqs.png' | relative_url }}" alt="MalwareBazaar Listing">
+    <img src="{{ '/assets/img/0401/AnyRun-HTTPReqs.png' | relative_url }}" alt="ANY.RUN sandbox HTTP requests showing Telegram dead drop and C2 beacon">
 </div>
 
 Instead of immediately beaconing to a malicious server, the malware first reaches out to a legitimate Telegram channel URL: `https://t.me/kahagqhkakneh`. This technique, known as a Dead Drop Resolver (MITRE ATT&CK T1102.001), allows the attacker to update their C2 infrastructure instantly just by editing a social media bio, entirely bypassing static IP blocklists.
@@ -32,7 +32,7 @@ Instead of immediately beaconing to a malicious server, the malware first reache
 Navigating to the Telegram channel via a safe web preview revealed a seemingly nonsensical string in the bio:
 
 <div class="image-container">
-    <img src="{{ '/assets/img/0401/TelegramChannel_MemberCount_9-24-26-12-31.png' | relative_url }}" alt="MalwareBazaar Listing">
+    <img src="{{ '/assets/img/0401/TelegramChannel_MemberCount_9-24-26-12-31.png' | relative_url }}" alt="Telegram dead drop resolver channel bio containing Base64-encoded C2 IP">
 </div>
 
 The payload reads: `[gsc]MTAzLjEwMS44NS4yNg==[/gsc]`
@@ -49,11 +49,11 @@ The ANY.RUN network stream also showed subsequent `POST` requests reaching out t
 Since I had the live C2 IP, I shifted to passive recon using Shodan to profile the backend architecture.
 
 <div class="image-container">
-    <img src="{{ '/assets/img/0401/Shodan_Part1.png' | relative_url }}" alt="MalwareBazaar Listing">
+    <img src="{{ '/assets/img/0401/Shodan_Part1.png' | relative_url }}" alt="Shodan host overview for 103.101.85.26 on Internalhost AS214408">
 </div>
 
 <div class="image-container">
-    <img src="{{ '/assets/img/0401/Shodan_Part2.png' | relative_url }}" alt="MalwareBazaar Listing">
+    <img src="{{ '/assets/img/0401/Shodan_Part2.png' | relative_url }}" alt="Shodan open ports and vulnerability summary for 103.101.85.26">
 </div>
 
 The server (`103.101.85.26`) is hosted in the Netherlands by **Internalhost (AS214408)**, a known bulletproof hosting provider often used by cybercriminals to avoid abuse complaints and DMCA takedowns.
@@ -70,10 +70,10 @@ Probing the exposed ports directly from a Kali terminal gave a better picture of
 - **Port 3389 (RDP):** Scans returned a `filtered` state, indicating the attacker implemented an IP whitelist to restrict remote desktop access to a specific IP.
 - **Port 6379 (Redis):** The Redis cache was exposed to the public internet. While an Nmap script scan confirmed it was reachable, querying it directly via `redis-cli` returned `NOAUTH Authentication required`. The attacker secured the database with a password, but failed to bind it to the local loopback interface.
 
-> Note: Half way through the profiling, a re-check of the Telegram dead drop showed the member count had increased from 2 to 3, indicating active monitoring or bot rotation by the operators.
+> Note: Halfway through the profiling, a re-check of the Telegram dead drop showed the member count had increased from 2 to 3, indicating active monitoring or bot rotation by the operators.
 
 <div class="image-container">
-    <img src="{{ '/assets/img/0401/TelegramChannel_MemberCount_9-24-26-17-12.png' | relative_url }}" alt="MalwareBazaar Listing">
+    <img src="{{ '/assets/img/0401/TelegramChannel_MemberCount_9-24-26-17-12.png' | relative_url }}" alt="Telegram dead drop channel showing member count increased from 2 to 3">
 </div>
 
 ## Phase 3: Cryptographic Forensics & The Web Backend
@@ -122,6 +122,6 @@ What began as a routine malware sample triage uncovered a complete, end-to-end v
 | **Type**        | **Indicator**                                                 | **Context**                                  |
 | --------------- | ------------------------------------------------------------- | -------------------------------------------- |
 | **IPv4**        | `103.101.85.26`                                               | Active C2 Panel (Internalhost AS214408)      |
-| **URL**         | `[https://t.me/kahagqhkakneh](https://t.me/kahagqhkakneh)`    | Telegram Dead Drop Resolver                  |
+| **URL** | `https://t.me/kahagqhkakneh` | Telegram Dead Drop Resolver |
 | **URI**         | `/gate?mode=beacon`                                           | Stealer Log Ingestion Endpoint               |
 | **Certificate** | `6c:1b:01:6e:a4:d9:b7:9e:1d:d6:20:f5:d8:39:70:dd:c6:91:c1:2f` | Serial number for self-signed `CN=localhost` |

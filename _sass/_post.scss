@@ -248,3 +248,18 @@
     }
   }
 }
+
+// ==========================================
+// ROUGE SYNTAX HIGHLIGHTING
+// ==========================================
+.highlight {
+  .c, .c1, .cm, .cs { color: #8b949e; font-style: italic; } // Comments
+  .k, .kd, .kn, .kp, .kr, .kt { color: #ff5c96; }           // Keywords
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si { color: #9ece6a; } // Strings
+  .nf, .fm { color: #7aa2f7; }                              // Function names
+  .nc, .nn { color: #e0af68; }                              // Classes & modules
+  .mi, .mf, .mh, .mo, .il { color: #ff9e64; }               // Numbers
+  .o, .ow { color: #89ddff; }                               // Operators
+  .nb, .bp { color: #bb9af7; }                              // Built-ins (self, len, etc.)
+  .err { color: #f87171; }                                  // Errors
+}

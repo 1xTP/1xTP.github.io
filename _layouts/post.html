@@ -48,3 +48,17 @@ layout: default
   {% endif %}
 
 </article>
+
+<nav class="pagination-controls" aria-label="Post navigation">
+  {% if page.previous %}
+    <a href="{{ page.previous.url | relative_url }}" class="page-link" rel="prev">← {{ page.previous.title }}</a>
+  {% else %}
+    <span class="page-disabled" aria-disabled="true">← Prev</span>
+  {% endif %}
+
+  {% if page.next %}
+    <a href="{{ page.next.url | relative_url }}" class="page-link" rel="next">{{ page.next.title }} →</a>
+  {% else %}
+    <span class="page-disabled" aria-disabled="true">Next →</span>
+  {% endif %}
+</nav>

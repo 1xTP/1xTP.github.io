@@ -37,7 +37,7 @@ pagination:
           {% endfor %}
         </div>
 
-        <a href="{{ post.url | relative_url }}" class="btn-execute" aria-label="View featured writeup: {{ post.title }}">./view_featured.sh</a>
+        <a href="{{ post.url | relative_url }}" class="btn-execute" aria-label="View featured writeup: {{ post.title }}">Read Featured →</a>
       </article>
     {% endfor %}
   {% endif %}
@@ -62,7 +62,7 @@ pagination:
         {% endfor %}
       </div>
 
-      <a href="{{ post.url | relative_url }}" class="btn-execute" aria-label="View writeup: {{ post.title }}">./view_writeup.sh</a>
+      <a href="{{ post.url | relative_url }}" class="btn-execute" aria-label="View writeup: {{ post.title }}">Read Writeup →</a>
     </article>
   {% endfor %}
 
@@ -73,17 +73,17 @@ pagination:
 <nav class="pagination-controls" aria-label="Pagination">
 
   {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | relative_url }}" class="page-link" rel="prev">&lt; ./prev_page.sh</a>
+    <a href="{{ paginator.previous_page_path | relative_url }}" class="page-link" rel="prev">← Previous Page</a>
   {% else %}
-    <span class="page-disabled" aria-disabled="true">&lt; ./prev_page.sh</span>
+    <span class="page-disabled" aria-disabled="true">End of Feed</span>
   {% endif %}
 
   <span class="page-indicator" aria-current="page">[ Page {{ paginator.page }} of {{ paginator.total_pages }} ]</span>
 
   {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | relative_url }}" class="page-link" rel="next">./next_page.sh &gt;</a>
+    <a href="{{ paginator.next_page_path | relative_url }}" class="page-link" rel="next">Next →</a>
   {% else %}
-    <span class="page-disabled" aria-disabled="true">./next_page.sh (EOF) &gt;</span>
+    <span class="page-disabled" aria-disabled="true">End of Feed</span>
   {% endif %}
 
 </nav>

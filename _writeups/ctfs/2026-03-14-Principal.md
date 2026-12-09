@@ -113,7 +113,7 @@ Using this vulnerability, it is possible to:
 4. Use the forged token to authenticate as an admin user
 
 To automate this process, I wrote the following Python script.
-```
+```python
 #!/usr/bin/env python3
 import json
 import time

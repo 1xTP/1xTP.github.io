@@ -53,7 +53,7 @@ Uploading this file to the AI training option on the `smarthire.htb` website cre
 - Register the model to MLFlow
 - Trigger the payload
 
-```
+```python
 import os
 import pickle
 import shutil
@@ -127,7 +127,7 @@ User svcweb may run the following commands on smarthire:
 ```
 
 Reading that file, I found that I could exploit this via Python library hijacking:
-```
+```python
 PLUGINS_DIR = BASE_DIR / "plugins"
 
 # make plugins importable

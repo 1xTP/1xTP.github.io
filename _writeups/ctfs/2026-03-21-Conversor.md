@@ -37,7 +37,7 @@ The web server redirected to `conversor.htb`, so I added it to my hosts file and
 After logging in, I found that the site converts XML-formatted Nmap outputs into a styled report using XSLT.
 
 While exploring the site, I found an option to download the application’s source code. Reading the source revealed that the backend was built using Flask. Looking at the `app.py` file, I noticed that uploaded XSLT files were not properly sanitized.
-```
+```python
 def convert():
     if 'user_id' not in session:
         return redirect(url_for('login'))
@@ -79,7 +79,7 @@ Additionally, the `install.md` file mentioned a cron job that executes Python sc
 This meant that if I could place a Python file in that directory, it would be executed automatically.
 ### 3. Foothold
 With this info, I developed an exploit using a XSLT file. The goal was to write a Python script into the `/var/www/conversor.htb/scripts` directory, which would then be executed by the cron job.
-```
+```xml
 # hehe.xslt
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exploit="http://exslt.org/common" extension-element-prefixes="exploit" version="1.0">
@@ -103,7 +103,7 @@ Using these credentials, I was able to log in over SSH as the `fismathack` user.
 After gaining SSH access, I began priv-esc enumeration. As usual, I started with `sudo -l`. This showed that the user could run `/usr/sbin/needrestart` as root without a password.
 
 To exploit this, I created a Python module that would be loaded when `needrestart` executed.
-```
+```python
 # /dev/shm/pwn/importlib/__init__.py
 
 import os
@@ -113,7 +113,7 @@ if os.geteuid() == 0:
 ```
 
 I also created a simple Python script to keep a process running:
-```
+```python
 # /dev/shm/main.py
 
 while True:

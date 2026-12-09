@@ -104,7 +104,7 @@ Since the port was open and there was another close by, I figured this was the p
 This RCE (CVE-2025-8110) exists due to the API not checking if a filename is also a symlink.
 
 To exploit this I first registered an account on the Gogs website. Then I wrote the following script using `CVE-2025-8110.py` as a template:
-```
+```python
 #!/usr/bin/env python3
 
 import argparse

