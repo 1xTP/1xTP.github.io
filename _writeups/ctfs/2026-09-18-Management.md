@@ -4,11 +4,9 @@ title: Management - CTF
 date: 2026-09-18
 pid: "0398"
 category: "CTFs"
-htb: true
 difficulty: "EASY"
 description: "Chaining an OpenAM Java deserialization RCE and decrypted GLPI database credentials for initial access, followed by abusing an rdiff-backup sudo misconfiguration for root access."
 tags: [HTB, Linux, Python, OpenAM]
-unlock_date: 2027-01-30 12:00:00 -0700
 ---
 ### 1. Overview
 This machine involved exploiting a vulnerable instance of OpenAM. Initial access was gained by leveraging a pre-authentication remote code execution vulnerability (`CVE-2026-33439`) stemming from unsafe Java deserialization. After securing a shell as the `openam` user, internal enumeration revealed hardcoded database credentials for a GLPI installation. Accessing the database provided an encrypted LDAP password, which was decrypted using a locally stored encryption key to obtain SSH credentials for the user `owen`. Privilege escalation was achieved by abusing a `sudo` misconfiguration in `rdiff-backup`, where the `--remote-schema` argument was used to bypass path restrictions and copy the contents of the root directory.

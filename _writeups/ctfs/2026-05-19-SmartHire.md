@@ -4,11 +4,9 @@ title: SmartHire - CTF
 date: 2026-05-19
 pid: "5080"
 category: "CTFs"
-htb: true
 difficulty: "MEDIUM"
 description: "Chaining an MLFlow insecure deserialization vulnerability for initial access to exploit a passwordless sudo script via Python library hijacking for root access."
 tags: [HTB,Linux,Python,MLFlow]
-unlock_date: 2026-10-03 12:00:00 -0700
 ---
 ### 1. Overview
 This machine involved exploiting an insecure deserialization vulnerability (CVE-2024-37054) in MLFlow to gain initial access. After generating a malicious Python model payload using the `pickle` module, it was uploaded to the vulnerable service and triggered via the main application's resume analyzer to obtain a reverse shell. Privilege escalation was achieved by abusing a passwordless `sudo` configuration for a custom Python script. By leveraging write permissions in a plugin directory to execute a Python library hijacking attack via a `.pth` file, the SUID bit was set on bash, granting root access.

@@ -204,52 +204,6 @@
 }
 
 // ==========================================
-// TIME LOCK PANEL
-// ==========================================
-.time-lock-panel {
-  text-align: center;
-  padding: 5rem 2rem;
-  border: 1px dashed $accent-pink;
-  border-radius: 6px;
-  background-color: $accent-soft;
-  margin-top: 2rem;
-
-  .lock-icon {
-    font-size: 3rem;
-    color: $accent-pink;
-    margin-bottom: 1.5rem;
-  }
-
-  h2 {
-    color: $text-heading;
-    font-family: $font-mono;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-    letter-spacing: 2px;
-  }
-
-  p {
-    color: $text-light;
-    font-family: $font-mono;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .unlock-timer {
-    margin-top: 2rem;
-    color: $text-muted;
-
-    span {
-      display: block;
-      color: $accent-pink;
-      font-weight: bold;
-      font-size: 1.1rem;
-      margin-top: 0.5rem;
-    }
-  }
-}
-
-// ==========================================
 // ROUGE SYNTAX HIGHLIGHTING
 // ==========================================
 .highlight {

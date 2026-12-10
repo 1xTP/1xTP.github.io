@@ -4,7 +4,6 @@ title: MonitorsFour - CTF
 date: 2026-03-27
 pid: "6840"
 category: "CTFs"
-htb: true
 difficulty: "EASY"
 description: "Chaining API credential leaks with Cacti command injection, and a Docker api exposure to gain root access."
 tags: [HTB, Windows, Docker]

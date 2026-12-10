@@ -4,11 +4,9 @@ title: Silentium - CTF
 date: 2026-04-12
 pid: "5582"
 category: "CTFs"
-htb: true
 difficulty: "EASY"
 description: "Chaining an unauthenticated password reset with a Flowise RCE for initial access to exploit a symlink-based vulnerability in an internal Gogs service for root access."
 tags: [Linux, Docker, Python, Flowise, Gogs]
-unlock_date: 2026-09-05 12:00:00 -0700
 ---
 ### 1. Overview
 This machine involved chaining an unauthenticated password reset with a vulnerable Flowise instance to gain initial access. By exploiting an unsafe `Function()` constructor, a shell was obtained inside a Docker container. Credentials recovered from the container's environment variables provided SSH access to the host system. Privilege escalation was then achieved by port-forwarding an internal Gogs service running as root and exploiting an authenticated remote code execution vulnerability (CVE-2025-8110) using a malicious repository symlink to execute code.

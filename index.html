@@ -75,7 +75,7 @@ pagination:
   {% if paginator.previous_page %}
     <a href="{{ paginator.previous_page_path | relative_url }}" class="page-link" rel="prev">← Previous Page</a>
   {% else %}
-    <span class="page-disabled" aria-disabled="true">End of Feed</span>
+    <span class="page-disabled" aria-disabled="true">← Previous Page</span>
   {% endif %}
 
   <span class="page-indicator" aria-current="page">[ Page {{ paginator.page }} of {{ paginator.total_pages }} ]</span>

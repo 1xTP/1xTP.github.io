@@ -4,11 +4,9 @@ title: Interpreter - CTF
 date: 2026-05-12
 pid: "4856"
 category: "CTFs"
-htb: true
 difficulty: "MEDIUM"
 description: "Chaining an unauthenticated Mirth Connect RCE with database credential recovery for initial access to exploit a Python-based server-side template injection for root access."
 tags: [HTB, Linux, Python, Mirth Connect]
-unlock_date: 2026-07-18 12:00:00 -0700
 ---
 ### 1. Overview
 This machine involved exploiting a vulnerable instance of NextGen Healthcare Mirth Connect (CVE-2023-43208) to achieve unauthenticated remote code execution. After obtaining a foothold, hardcoded database credentials were used to recover a user hash, which was cracked to gain SSH access. Privilege escalation was achieved by exploiting an insecure `eval()` call within a Python-based notification script using server side template injection to gain root.
