@@ -1,4 +1,4 @@
-# 1xTP
+# Anthony Dowen (1xTP)
 
 **Offensive Security · Malware Infrastructure Tracking · Linux**
 
@@ -12,8 +12,7 @@ Information Technology & Cybersecurity student and IT Intern at Spokane Falls Co
 | :--- | :--- | :--- |
 | **MaaS Infrastructure Profiling** | Malware triage (ANY.RUN), Telegram dead drop resolver decoding, and C2 backend fingerprinting | [Read Report](https://1xtp.github.io/writeups/research/2026-09-24-MaaS-Profiling/) |
 | **HackTheBox Writeups** | 20 technical walkthroughs covering web exploitation, pivoting, and Linux privilege escalation | [Browse Archive](https://1xtp.github.io/categories/writeups.html) |
-| **ARGUS** | Object-oriented Python wrapper automating Nmap, ffuf, and WhatWeb reconnaissance | [Read Breakdown](https://1xtp.github.io/writeups/tools/2026-11-02-Argus/) |
-
+| **ARGUS** | Unmaintained OOP Python wrapper automating Nmap, ffuf, and WhatWeb reconnaissance | [Read Breakdown](https://1xtp.github.io/writeups/tools/2026-11-02-Argus/) · [Source](https://github.com/1xTP/argus) |
 ---
 
 ### Technical Toolkit
