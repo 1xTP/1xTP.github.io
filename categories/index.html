@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Categories
-description: "Browse 1xTP's archive of HackTheBox CTF writeups, custom Python security tools, and malware infrastructure research."
+description: "Browse 1xTP's archive of HackTheBox CTF writeups, custom Python security tools, malware infrastructure research, and CVE writeups."
 ---
 <div class="terminal-header">
   <h1 class="directory-title"><i class="fas fa-folder-tree" aria-hidden="true"></i> Directory Listing</h1>
@@ -9,6 +9,18 @@ description: "Browse 1xTP's archive of HackTheBox CTF writeups, custom Python se
 </div>
 
 <div class="directory-grid">
+
+  <!-- CVEs Card -->
+  {% assign cve_count = site.writeups | where: "category", "CVEs" | size %}
+  <a href="{{ '/categories/cves.html' | relative_url }}" class="directory-card">
+    <div class="card-icon"><i class="fas fa-bug" aria-hidden="true"></i></div>
+    <h2 class="card-title">CVEs</h2>
+    <p class="card-desc">Patch-diff root cause analysis, local PoC labs, and validated detection rules.</p>
+    <div class="card-footer">
+      <i class="fas fa-file-code" aria-hidden="true"></i>
+      <span>{{ cve_count }} {% if cve_count == 1 %}File{% else %}Files{% endif %}</span>
+    </div>
+  </a>
 
   <!-- CTF Writeups Card -->
   {% assign ctf_count = site.writeups | where: "category", "CTFs" | size %}

@@ -434,3 +434,79 @@
 
 .status-rooted { color: $status-green; }
 .status-failed { color: $status-red; }
+
+// ==========================================
+// CVE CARDS (categories/cves.html)
+// ==========================================
+.kev-badge {
+  background-color: $accent-soft;
+  border: 1px solid $accent-border;
+  color: $accent-pink;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cvss-badge {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  letter-spacing: 0.03em;
+
+  .cvss-sep {
+    opacity: 0.5;
+    margin: 0 0.25rem;
+  }
+}
+
+.cvss-critical {
+  color: $status-red;
+  background-color: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.38);
+}
+
+.cvss-high {
+  color: #fb923c;
+  background-color: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.38);
+}
+
+.cvss-medium {
+  color: $badge-yellow;
+  background-color: rgba(224, 175, 104, 0.12);
+  border-color: rgba(224, 175, 104, 0.38);
+}
+
+.cvss-low {
+  color: $status-green;
+  background-color: rgba(74, 222, 128, 0.12);
+  border-color: rgba(74, 222, 128, 0.38);
+}
+
+@media (prefers-color-scheme: light) {
+  .cvss-high {
+    color: #c2410c;
+    background-color: rgba(194, 65, 12, 0.08);
+    border-color: rgba(194, 65, 12, 0.3);
+  }
+
+  .cvss-medium {
+    color: #a16207;
+    background-color: rgba(161, 98, 7, 0.08);
+    border-color: rgba(161, 98, 7, 0.3);
+  }
+}
