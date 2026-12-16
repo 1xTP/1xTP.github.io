@@ -9,9 +9,11 @@
   border-radius: 6px;
   padding: 3rem;
   box-shadow: var(--card-shadow);
+  max-width: 100%;
+  min-width: 0;
 
   @media (max-width: $bp-tablet) {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 }
 
@@ -26,6 +28,11 @@
   font-size: 2.2rem;
   line-height: 1.2;
   margin-bottom: 1rem;
+  overflow-wrap: break-word;
+
+  @media (max-width: $bp-tablet) {
+    font-size: 1.55rem;
+  }
 }
 
 .writeup-meta {
@@ -86,6 +93,8 @@
   color: $text-light;
   font-size: 1.05rem;
   line-height: 1.7;
+  min-width: 0;
+  overflow-wrap: break-word;
 
   h1, h2, h3, h4, h5, h6 {
     color: $text-heading;
@@ -108,6 +117,7 @@
     color: $accent-pink;
     text-decoration: none;
     border-bottom: 1px dashed $accent-pink;
+    overflow-wrap: anywhere;
 
     &:hover {
       border-bottom-style: solid;
@@ -157,18 +167,27 @@
     font-size: 0.85em;
     color: $accent-pink;
     font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   // ----------------------------------------
   // CODE BLOCKS (Always dark terminal block)
   // ----------------------------------------
+  .highlighter-rouge,
+  .highlight {
+    max-width: 100%;
+  }
+
   pre, .highlight pre {
     background-color: $bg-code;
     border: 1px solid $border-subtle;
     border-left: 3px solid $accent-code-border;
     border-radius: 6px;
     padding: 1.25rem;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     margin-bottom: 1.5rem;
 
     code {
@@ -178,6 +197,9 @@
       font-weight: normal;
       font-size: 0.9rem;
       border-radius: 0;
+      overflow-wrap: normal;
+      word-break: normal;
+      white-space: pre;
     }
   }
 
@@ -207,13 +229,13 @@
 // ROUGE SYNTAX HIGHLIGHTING
 // ==========================================
 .highlight {
-  .c, .c1, .cm, .cs { color: #8b949e; font-style: italic; } // Comments
-  .k, .kd, .kn, .kp, .kr, .kt { color: #ff5c96; }           // Keywords
-  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si { color: #9ece6a; } // Strings
-  .nf, .fm { color: #7aa2f7; }                              // Function names
-  .nc, .nn { color: #e0af68; }                              // Classes & modules
-  .mi, .mf, .mh, .mo, .il { color: #ff9e64; }               // Numbers
-  .o, .ow { color: #89ddff; }                               // Operators
-  .nb, .bp { color: #bb9af7; }                              // Built-ins (self, len, etc.)
-  .err { color: #f87171; }                                  // Errors
+  .c, .c1, .cm, .cs { color: #8b949e; font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kt { color: #ff5c96; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si { color: #9ece6a; }
+  .nf, .fm { color: #7aa2f7; }
+  .nc, .nn { color: #e0af68; }
+  .mi, .mf, .mh, .mo, .il { color: #ff9e64; }
+  .o, .ow { color: #89ddff; }
+  .nb, .bp { color: #bb9af7; }
+  .err { color: #f87171; }
 }

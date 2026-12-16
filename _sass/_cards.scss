@@ -7,6 +7,12 @@
   font-family: $font-mono;
   font-size: 0.9rem;
   margin-bottom: 2rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+
+  > div {
+    min-width: 0;
+  }
 
   .terminal-prompt {
     color: $accent-pink;
@@ -178,6 +184,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   font-family: $font-mono;
   font-size: 0.9rem;
 
@@ -185,6 +193,8 @@
     color: $text-light;
     text-decoration: none;
     transition: color 0.2s ease;
+    max-width: 100%;
+    overflow-wrap: break-word;
 
     &:hover {
       color: $accent-pink;
@@ -362,6 +372,7 @@
 .ctf-content {
   padding: 1.5rem;
   flex-grow: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
